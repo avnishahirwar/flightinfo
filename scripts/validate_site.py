@@ -212,4 +212,13 @@ if "https://opendatacommons.org/licenses/odbl/summary/" not in source_page:
 if "licenses/odbl///summary/" in source_page:
     fail("data-sources page contains a malformed ODbL summary URL")
 
+tracking_js = (ROOT / "assets/live-tracking.js").read_text(encoding="utf-8")
+for required in ("new AbortController()", "window.setTimeout(() => controller.abort(), 15000)", "window.clearTimeout(timeoutId)", "validCoordinate", "removeAttribute(\"aria-busy\")"):
+    if required not in tracking_js:
+        fail(f"live tracking script is missing reliability/accessibility behavior: {required}")
+tracking_page = (ROOT / "live-tracking.html").read_text(encoding="utf-8")
+for required in ('role="status"', 'aria-atomic="true"', 'aria-controls="map aircraftRows"', 'aria-busy="false"', 'role="region"', "POSITIONS MAPPED"):
+    if required not in tracking_page:
+        fail(f"live tracking page is missing accessible status or result semantics: {required}")
+
 print(f"PASS: {len(paths)} unique production URLs; canonical, description, Open Graph, Twitter metadata, airport search and robots sitemap verified.")
