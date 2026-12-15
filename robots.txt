@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://avnishahirwar.github.io/flightinfo/sitemap.xml
+Sitemap: https://flightinfo-xsfp.onrender.com/sitemap.xml
