@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07182e">
+<title>FlightInfo – Flight Status, Airport Guides & Flight Tracking</title>
+<meta name="description" content="Explore flight status resources, Indian airport guides, airline information, travel tools and flight tracking links with FlightInfo. English and Hindi support.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://avnishahirwar.github.io/flightinfo/">
+<link rel="alternate" hreflang="en" href="https://avnishahirwar.github.io/flightinfo/">
+<link rel="alternate" hreflang="hi" href="https://avnishahirwar.github.io/flightinfo/hi/">
+<link rel="alternate" hreflang="x-default" href="https://avnishahirwar.github.io/flightinfo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FlightInfo – Your Flight & Airport Companion">
+<meta property="og:description" content="Find flight status resources, airport information, airline guides and travel tools.">
+<meta property="og:url" content="https://avnishahirwar.github.io/flightinfo/">
+<meta property="og:image" content="https://avnishahirwar.github.io/flightinfo/assets/flightinfo-social.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"FlightInfo","url":"https://avnishahirwar.github.io/flightinfo/","description":"Flight information resources, airport guides and travel tools.","inLanguage":["en","hi"],"potentialAction":{"@type":"SearchAction","target":"https://www.google.com/search?q=site%3Aflightinfo+{search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="FlightInfo home"><img src="assets/flightinfo-mark.svg" width="42" height="42" alt=""><span>Flight<span class="brand-accent">Info</span><small>YOUR JOURNEY, INFORMED</small></span></a>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="#flight-tools" data-i18n="navFlights">Flights</a><a href="#airports" data-i18n="navAirports">Airports</a><a href="#airlines" data-i18n="navAirlines">Airlines</a><a href="travel-tools.html" data-i18n="navTools">Travel tools</a><a href="about.html" data-i18n="navAbout">About</a></nav>
+  <div class="nav-actions"><button class="language" id="languageToggle" type="button" aria-label="Switch language">हिन्दी</button><a class="nav-cta" href="#flight-tools" data-i18n="checkFlight">Check a flight <span>↗</span></a><button class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button></div>
+</header>
+<main id="main">
+<section class="hero">
+ <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+ <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">INDIA-FIRST AVIATION DIRECTORY</span></div>
+ <h1 data-i18n="heroTitle">Every journey<br><em>starts with clarity.</em></h1>
+ <p data-i18n="heroText">Find flight information resources, explore airports, compare travel options and plan your next journey with confidence.</p>
+ <div class="hero-actions"><a class="button button-primary" href="#flight-tools" data-i18n="exploreFlights">Explore flights <span>→</span></a><a class="button button-ghost" href="#airports" data-i18n="exploreAirports">Explore airports</a></div>
+ <div class="hero-proof"><div class="proof-avatars"><span>✈</span><span>◎</span><span>◈</span></div><span data-i18n="heroFoot">A smarter starting point for air travel</span></div></div>
+ <div class="hero-visual" aria-label="Illustration of a flight route"><div class="radar radar-a"></div><div class="radar radar-b"></div><div class="route-line"></div><div class="plane">✈</div><div class="airport-tag tag-origin"><small>ORIGIN</small><b>DEL</b><span>New Delhi</span></div><div class="airport-tag tag-dest"><small>DESTINATION</small><b>BOM</b><span>Mumbai</span></div><div class="flight-card"><span class="flight-card-icon">↗</span><div><b>Plan your next flight</b><small>Explore routes & travel info</small></div><span class="flight-card-arrow">→</span></div><div class="hero-coordinates">28.5562° N&nbsp; 77.1000° E</div></div>
+</section>
+<section class="search-wrap" id="flight-tools"><div class="search-heading"><div><span class="section-kicker" data-i18n="quickSearch">QUICK SEARCH</span><h2 data-i18n="findJourney">Find your journey</h2></div><span class="search-note" data-i18n="externalNote">Searches open trusted external services</span></div>
+ <div class="search-tabs" role="tablist"><button class="search-tab active" data-tab="route" role="tab" aria-selected="true" data-i18n="tabRoute">✈ Route search</button><button class="search-tab" data-tab="flight" role="tab" aria-selected="false" data-i18n="tabFlight">⌁ Flight number</button><button class="search-tab" data-tab="airport" role="tab" aria-selected="false" data-i18n="tabAirport">▦ Airport</button></div>
+ <form id="routeForm" class="search-form"><label><span data-i18n="from">FROM</span><input id="fromCity" placeholder="Delhi (DEL)" autocomplete="off" required><small data-i18n="fromHint">City or airport</small></label><button type="button" class="swap" id="swapRoute" aria-label="Swap origin and destination">⇄</button><label><span data-i18n="to">TO</span><input id="toCity" placeholder="Mumbai (BOM)" autocomplete="off" required><small data-i18n="toHint">City or airport</small></label><label><span data-i18n="depart">DEPARTURE</span><input id="departDate" type="date"><small data-i18n="dateHint">Choose a travel date</small></label><button class="button button-primary search-submit" type="submit" data-i18n="searchFlights">Search flights ↗</button></form>
+ <form id="flightForm" class="search-form hidden"><label class="wide-field"><span data-i18n="flightNumber">FLIGHT NUMBER</span><input id="flightNumber" placeholder="e.g. AI 101" required><small data-i18n="flightHint">Enter airline code and flight number</small></label><button class="button button-primary search-submit" type="submit" data-i18n="trackFlight">Find flight ↗</button></form>
+ <form id="airportForm" class="search-form hidden"><label class="wide-field"><span data-i18n="airportName">AIRPORT OR IATA CODE</span><input id="airportQuery" placeholder="e.g. DEL or Indira Gandhi International" required><small data-i18n="airportHint">Search airport information and facilities</small></label><button class="button button-primary search-submit" type="submit" data-i18n="searchAirport">Find airport ↗</button></form>
+ <p class="data-disclaimer" data-i18n="dataDisclaimer">FlightInfo currently links to external flight search and tracking providers. Live operational data is not yet supplied directly by FlightInfo.</p>
+</section>
+<section class="trust-strip"><div><b>01</b><span data-i18n="trust1">India-focused airport discovery</span></div><div><b>02</b><span data-i18n="trust2">Clear source attribution</span></div><div><b>03</b><span data-i18n="trust3">English & Hindi experience</span></div><div><b>04</b><span data-i18n="trust4">Fast, lightweight pages</span></div></section>
+<section class="section" id="airports"><div class="section-head"><div><span class="section-kicker" data-i18n="airportNetwork">AIRPORT NETWORK</span><h2 data-i18n="popularAirports">Explore popular airports</h2><p data-i18n="airportIntro">Start with major Indian aviation gateways and find official airport resources.</p></div><a class="text-link" href="airports.html" data-i18n="allAirports">All airport guides →</a></div>
+ <div class="airport-grid">
+ <a class="airport-card" href="https://www.newdelhiairport.in/" target="_blank" rel="noopener"><span class="airport-code">DEL</span><span class="airport-city">New Delhi</span><b>Indira Gandhi International</b><small>Official airport website ↗</small></a>
+ <a class="airport-card" href="https://csmia.adaniairports.com/" target="_blank" rel="noopener"><span class="airport-code">BOM</span><span class="airport-city">Mumbai</span><b>Chhatrapati Shivaji Maharaj</b><small>Official airport website ↗</small></a>
+ <a class="airport-card" href="https://www.bengaluruairport.com/" target="_blank" rel="noopener"><span class="airport-code">BLR</span><span class="airport-city">Bengaluru</span><b>Kempegowda International</b><small>Official airport website ↗</small></a>
+ <a class="airport-card" href="https://www.hyderabad.aero/" target="_blank" rel="noopener"><span class="airport-code">HYD</span><span class="airport-city">Hyderabad</span><b>Rajiv Gandhi International</b><small>Official airport website ↗</small></a>
+ <a class="airport-card" href="https://www.chennaiairport.com/" target="_blank" rel="noopener"><span class="airport-code">MAA</span><span class="airport-city">Chennai</span><b>Chennai International</b><small>Official airport website ↗</small></a>
+ <a class="airport-card" href="https://www.cial.aero/" target="_blank" rel="noopener"><span class="airport-code">COK</span><span class="airport-city">Kochi</span><b>Cochin International</b><small>Official airport website ↗</small></a>
+ </div></section>
+<section class="feature-band"><div class="feature-copy"><span class="section-kicker" data-i18n="travelBetter">TRAVEL BETTER</span><h2 data-i18n="everythingTrip">A little more prepared.<br><em>A lot more confident.</em></h2><p data-i18n="everythingText">Useful guides for the details around your flight — from baggage rules and airport navigation to booking research and travel planning.</p><a class="button button-light" href="travel-tools.html" data-i18n="browseTools">Browse travel tools →</a></div><div class="feature-list"><a href="travel-tools.html#baggage"><span>01</span><div><b data-i18n="baggage">Baggage & cabin allowance</b><small data-i18n="baggageText">Know what to check before packing</small></div><i>↗</i></a><a href="travel-tools.html#booking"><span>02</span><div><b data-i18n="booking">Flight booking guide</b><small data-i18n="bookingText">Compare options before you book</small></div><i>↗</i></a><a href="travel-tools.html#airport"><span>03</span><div><b data-i18n="airportGuide">Airport travel guide</b><small data-i18n="airportGuideText">Plan your arrival and connection</small></div><i>↗</i></a><a href="data-sources.html"><span>04</span><div><b data-i18n="dataTransparency">Data & source transparency</b><small data-i18n="dataText">Understand where information comes from</small></div><i>↗</i></a></div></section>
+<section class="section airlines" id="airlines"><div class="section-head"><div><span class="section-kicker" data-i18n="airlineDirectory">AIRLINE DIRECTORY</span><h2 data-i18n="airlinesIndia">Airlines serving India</h2><p data-i18n="airlineIntro">Visit airline websites for current schedules, check-in and baggage information.</p></div></div><div class="airline-chips"><a href="https://www.airindia.com/" target="_blank" rel="noopener">Air India ↗</a><a href="https://www.goindigo.in/" target="_blank" rel="noopener">IndiGo ↗</a><a href="https://www.akasaair.com/" target="_blank" rel="noopener">Akasa Air ↗</a><a href="https://www.airindiaexpress.com/" target="_blank" rel="noopener">Air India Express ↗</a><a href="https://www.spicejet.com/" target="_blank" rel="noopener">SpiceJet ↗</a></div></section>
+<section class="newsletter"><div><span class="section-kicker" data-i18n="stayInformed">STAY INFORMED</span><h2 data-i18n="travelResearch">Make better travel decisions.</h2><p data-i18n="newsletterText">Explore our guides and verify operational details with your airline or airport before travelling.</p></div><a class="button button-primary" href="travel-tools.html" data-i18n="readGuides">Read travel guides →</a></section>
+</main>
+<footer class="footer"><div class="footer-top"><a class="brand brand-footer" href="./"><img src="assets/flightinfo-mark.svg" width="42" height="42" alt=""><span>Flight<span class="brand-accent">Info</span><small>YOUR JOURNEY, INFORMED</small></span></a><p data-i18n="footerAbout">An independent flight information and travel discovery project, starting with India.</p><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="data-sources.html">Data sources</a><a href="editorial-policy.html">Editorial policy</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> FlightInfo. All rights reserved.</span><span data-i18n="footerNote">Independent service. Not an airline, airport or government website.</span></div></footer>
+<script src="assets/app.js" defer></script>
+</body></html>
