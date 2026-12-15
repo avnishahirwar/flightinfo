@@ -211,7 +211,8 @@ for target in (
     "https://www.airindia.com/in/en/manage/flight-status.html",
     "https://www.goindigo.in/check-flight-status.html",
     "https://www.akasaair.com/manage-booking/flight-status",
-    "separate direct status URL was not confirmed",
+    "Check the official website or app and select Flight Status",
+    "official SpiceJet mobile app advertises real-time flight-status checks",
 ):
     if target not in airline_page:
         fail(f"airline directory is missing verified status link or disclosure: {target}")
