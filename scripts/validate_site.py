@@ -104,6 +104,8 @@ if 'id="airportSearch"' not in airport_page or 'assets/airports.js' not in airpo
     fail("airport directory search control/script is not wired")
 if not (ROOT / "assets/airports.js").is_file():
     fail("assets/airports.js is missing")
+if not (ROOT / "assets/site-nav.js").is_file():
+    fail("assets/site-nav.js is missing")
 
 airport_codes = re.findall(r'<span class="airport-code">([A-Z]{3})</span>', airport_page)
 if not airport_codes:
