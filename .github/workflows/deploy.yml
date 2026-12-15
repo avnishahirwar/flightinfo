@@ -19,7 +19,7 @@ jobs:
           node --check assets/live-tracking.js
       - name: Guard homepage language toggle initialization
         run: |
-          grep -q 'const langBtn=\$("#languageToggle"\)' assets/app.js
+          grep -Fq 'const langBtn=$("#languageToggle")' assets/app.js
       - name: Validate required website files
         run: |
           test -s index.html
