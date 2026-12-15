@@ -14,8 +14,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
       - name: Validate JavaScript
-        run: node --check assets/app.js
+        run: |
+          node --check assets/app.js
           node --check assets/live-tracking.js
+      - name: Guard homepage language toggle initialization
+        run: |
+          grep -q 'const langBtn=\$("#languageToggle"\)' assets/app.js
       - name: Validate required website files
         run: |
           test -s index.html
