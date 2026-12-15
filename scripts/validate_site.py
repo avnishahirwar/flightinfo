@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://flightinfo-xsfp.onrender.com"
+SOCIAL_IMAGE = BASE + "/assets/flightinfo-social.svg"
 SITEMAP = ROOT / "sitemap.xml"
 ROBOTS = ROOT / "robots.txt"
 EXPECTED = {
@@ -16,18 +17,26 @@ EXPECTED = {
     "/contact.html", "/privacy.html", "/terms.html", "/disclaimer.html",
     "/hi/", "/corrections.html", "/live-tracking.html",
 }
+OG_REQUIRED = ("og:title", "og:description", "og:url", "og:image")
+TWITTER_REQUIRED = ("twitter:card", "twitter:title", "twitter:description", "twitter:image")
 
 class MetadataParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.canonicals = []
         self.descriptions = []
+        self.open_graph = {}
+        self.twitter = {}
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if tag == "link" and values.get("rel", "").lower() == "canonical":
             self.canonicals.append(values.get("href", ""))
         if tag == "meta" and values.get("name", "").lower() == "description":
             self.descriptions.append(values.get("content", ""))
+        if tag == "meta" and values.get("property", "").lower().startswith("og:"):
+            self.open_graph.setdefault(values["property"].lower(), []).append(values.get("content", ""))
+        if tag == "meta" and values.get("name", "").lower().startswith("twitter:"):
+            self.twitter.setdefault(values["name"].lower(), []).append(values.get("content", ""))
 
 def fail(message):
     print(f"FAIL: {message}")
@@ -73,9 +82,29 @@ for path in sorted(paths):
         fail(f"{relative}: expected one canonical {expected_canonical}, found {parser.canonicals}")
     if len(parser.descriptions) != 1 or len(parser.descriptions[0].strip()) < 50:
         fail(f"{relative}: expected one useful meta description (at least 50 characters)")
+    for key in OG_REQUIRED:
+        values = parser.open_graph.get(key, [])
+        if len(values) != 1 or not values[0].strip():
+            fail(f"{relative}: expected exactly one non-empty {key}")
+    if parser.open_graph.get("og:url") != [expected_canonical]:
+        fail(f"{relative}: og:url must match the canonical URL")
+    if parser.open_graph.get("og:image") != [SOCIAL_IMAGE]:
+        fail(f"{relative}: og:image must use the approved social image")
+    for key in TWITTER_REQUIRED:
+        values = parser.twitter.get(key, [])
+        if len(values) != 1 or not values[0].strip():
+            fail(f"{relative}: expected exactly one non-empty {key}")
+    if parser.twitter.get("twitter:image") != [SOCIAL_IMAGE]:
+        fail(f"{relative}: twitter:image must use the approved social image")
+
+airport_page = (ROOT / "airports.html").read_text(encoding="utf-8")
+if 'id="airportSearch"' not in airport_page or 'assets/airports.js' not in airport_page:
+    fail("airport directory search control/script is not wired")
+if not (ROOT / "assets/airports.js").is_file():
+    fail("assets/airports.js is missing")
 
 robots_text = ROBOTS.read_text(encoding="utf-8")
 if f"Sitemap: {BASE}/sitemap.xml" not in robots_text:
     fail("robots.txt sitemap declaration does not match production sitemap")
 
-print(f"PASS: {len(paths)} unique production URLs; pages, canonicals, descriptions and robots sitemap verified.")
+print(f"PASS: {len(paths)} unique production URLs; canonical, description, Open Graph, Twitter metadata, airport search and robots sitemap verified.")
