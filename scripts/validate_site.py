@@ -110,11 +110,13 @@ if not airport_codes:
     fail("airport directory contains no IATA codes")
 if len(airport_codes) != len(set(airport_codes)):
     fail("airport directory contains duplicate IATA codes")
-schema_match = re.search(r'<script type="application/ld\\+json">(.*?)</script>', airport_page, re.S)
-if not schema_match:
+schema_marker = '<script type="application/ld+json">';
+schema_start = airport_page.find(schema_marker)
+schema_end = airport_page.find("</script>", schema_start) if schema_start >= 0 else -1
+if schema_start < 0 or schema_end < 0:
     fail("airport directory has no JSON-LD ItemList")
 try:
-    airport_schema = json.loads(schema_match.group(1))
+    airport_schema = json.loads(airport_page[schema_start + len(schema_marker):schema_end])
 except json.JSONDecodeError as exc:
     fail(f"airport directory JSON-LD is invalid: {exc}")
 schema_items = airport_schema.get("itemListElement", [])
