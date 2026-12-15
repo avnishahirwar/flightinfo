@@ -151,6 +151,13 @@ if not (ROOT / "assets/airports.js").is_file():
     fail("assets/airports.js is missing")
 if not (ROOT / "assets/site-nav.js").is_file():
     fail("assets/site-nav.js is missing")
+home_page = (ROOT / "index.html").read_text(encoding="utf-8")
+if 'id="mainNavigation"' not in home_page or 'aria-controls="mainNavigation"' not in home_page:
+    fail("homepage navigation button must control its labelled navigation landmark")
+if "assets/site-nav.js" not in home_page:
+    fail("homepage must use the shared accessible navigation script")
+if "const menu=$(\"#menuToggle\")" in (ROOT / "assets/app.js").read_text(encoding="utf-8"):
+    fail("homepage must not register a duplicate menu toggle handler")
 shared_nav_pages = [
     "about.html", "contact.html", "corrections.html", "data-sources.html",
     "editorial-policy.html", "privacy.html", "terms.html", "disclaimer.html",
@@ -165,6 +172,12 @@ for relative in shared_nav_pages:
 stylesheet = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
 if ".desktop-nav.open{display:flex}" not in stylesheet or ".menu-btn{display:block}" not in stylesheet:
     fail("mobile navigation CSS rules are missing")
+if ":focus-visible" not in stylesheet:
+    fail("visible keyboard focus styles are missing")
+nav_script = (ROOT / "assets/site-nav.js").read_text(encoding="utf-8")
+for required in ('aria-controls', 'aria-expanded', 'event.key === "Escape"', 'event.target?.closest?.("a")'):
+    if required not in nav_script:
+        fail(f"shared navigation is missing keyboard/accessibility behavior: {required}")
 
 airport_codes = re.findall(r'<span class="airport-code">([A-Z]{3})</span>', airport_page)
 if not airport_codes:
