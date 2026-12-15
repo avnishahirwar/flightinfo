@@ -149,6 +149,9 @@ if 'id="airportSearch"' not in airport_page or 'assets/airports.js' not in airpo
     fail("airport directory search control/script is not wired")
 if not (ROOT / "assets/airports.js").is_file():
     fail("assets/airports.js is missing")
+for target in ("aera.gov.in/uploads/public-notice/17472091322756.pdf", "airindia.com/in/en/travel-information/airport-information.html"):
+    if target not in airport_page:
+        fail(f"airport directory is missing its official classification or code source: {target}")
 if not (ROOT / "assets/site-nav.js").is_file():
     fail("assets/site-nav.js is missing")
 home_page = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -182,6 +185,11 @@ for required in ('aria-controls', 'aria-expanded', 'event.key === "Escape"', 'ev
 airport_codes = re.findall(r'<span class="airport-code">([A-Z]{3})</span>', airport_page)
 if not airport_codes:
     fail("airport directory contains no IATA codes")
+if len(airport_codes) != 23:
+    fail(f"airport directory must contain 23 selected entries, found {len(airport_codes)}")
+for code in ("IXC", "TRV", "JAI", "GAU", "CCJ", "PAT", "ATQ", "VNS", "BBI"):
+    if code not in airport_codes:
+        fail(f"airport directory is missing additional verified airport code: {code}")
 if len(airport_codes) != len(set(airport_codes)):
     fail("airport directory contains duplicate IATA codes")
 schema_marker = '<script type="application/ld+json">';
