@@ -106,6 +106,20 @@ if not (ROOT / "assets/airports.js").is_file():
     fail("assets/airports.js is missing")
 if not (ROOT / "assets/site-nav.js").is_file():
     fail("assets/site-nav.js is missing")
+shared_nav_pages = [
+    "about.html", "contact.html", "corrections.html", "data-sources.html",
+    "editorial-policy.html", "privacy.html", "terms.html", "disclaimer.html",
+    "travel-tools.html", "live-tracking.html", "airlines.html", "airports.html",
+    "hi/index.html",
+]
+for relative in shared_nav_pages:
+    page_text = (ROOT / relative).read_text(encoding="utf-8")
+    script_path = "../assets/site-nav.js" if relative == "hi/index.html" else "assets/site-nav.js"
+    if script_path not in page_text:
+        fail(f"{relative}: shared responsive navigation script is not included")
+stylesheet = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
+if ".desktop-nav.open{display:flex}" not in stylesheet or ".menu-btn{display:block}" not in stylesheet:
+    fail("mobile navigation CSS rules are missing")
 
 airport_codes = re.findall(r'<span class="airport-code">([A-Z]{3})</span>', airport_page)
 if not airport_codes:
