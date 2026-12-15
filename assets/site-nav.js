@@ -1,9 +1,10 @@
-(()=> {
+(() => {
   const header = document.querySelector(".topbar");
   const nav = header?.querySelector(".desktop-nav");
-  if (!header || !nav || header.querySelector(".menu-btn")) return;
+  if (!header || !nav) return;
 
   nav.id ||= "siteMainNav";
+
   let actions = header.querySelector(".nav-actions");
   if (!actions) {
     actions = document.createElement("div");
@@ -11,14 +12,18 @@
     header.appendChild(actions);
   }
 
-  const button = document.createElement("button");
-  button.className = "menu-btn";
+  let button = header.querySelector(".menu-btn");
+  if (!button) {
+    button = document.createElement("button");
+    button.className = "menu-btn";
+    button.type = "button";
+    button.textContent = "☰";
+    actions.appendChild(button);
+  }
+
   button.type = "button";
-  button.setAttribute("aria-label", "Open navigation menu");
   button.setAttribute("aria-controls", nav.id);
   button.setAttribute("aria-expanded", "false");
-  button.textContent = "☰";
-  actions.appendChild(button);
 
   const setOpen = open => {
     nav.classList.toggle("open", open);
@@ -31,9 +36,10 @@
     setOpen(button.getAttribute("aria-expanded") !== "true");
   });
   nav.addEventListener("click", event => {
-    if (event.target.closest("a")) setOpen(false);
+    if (event.target?.closest?.("a")) setOpen(false);
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") setOpen(false);
   });
+  setOpen(false);
 })();
