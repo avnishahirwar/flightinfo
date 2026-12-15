@@ -7,7 +7,7 @@
 
   const cards = Array.from(grid.querySelectorAll(".airport-card"));
   const total = cards.length;
-  const normalize = value => String(value || "").normalize("NFKD").toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+  const normalize = value => String(value || "").normalize("NFKD").toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
   function filterAirports() {
     const query = normalize(input.value);
