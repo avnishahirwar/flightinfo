@@ -31,6 +31,7 @@ jobs:
           test -s privacy.html
           test -s terms.html
           test -s airports.html
+          test -s airlines.html
           test -s travel-tools.html
           test -s live-tracking.html
           test -s corrections.html
