@@ -31,8 +31,8 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="./" aria-label="FlightInfo home"><img src="assets/flightinfo-mark.svg" width="42" height="42" alt=""><span>Flight<span class="brand-accent">Info</span><small>YOUR JOURNEY, INFORMED</small></span></a>
-  <nav class="desktop-nav" aria-label="Main navigation"><a href="#flight-tools" data-i18n="navFlights">Flights</a><a href="live-tracking.html">Live tracking</a><a href="#airports" data-i18n="navAirports">Airports</a><a href="#airlines" data-i18n="navAirlines">Airlines</a><a href="travel-tools.html" data-i18n="navTools">Travel tools</a><a href="about.html" data-i18n="navAbout">About</a></nav>
-  <div class="nav-actions"><button class="language" id="languageToggle" type="button" aria-label="Switch language">हिन्दी</button><a class="nav-cta" href="#flight-tools" data-i18n="checkFlight">Check a flight <span>↗</span></a><button class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button></div>
+  <nav id="mainNavigation" class="desktop-nav" aria-label="Main navigation"><a href="#flight-tools" data-i18n="navFlights">Flights</a><a href="live-tracking.html">Live tracking</a><a href="#airports" data-i18n="navAirports">Airports</a><a href="#airlines" data-i18n="navAirlines">Airlines</a><a href="travel-tools.html" data-i18n="navTools">Travel tools</a><a href="about.html" data-i18n="navAbout">About</a></nav>
+  <div class="nav-actions"><button class="language" id="languageToggle" type="button" aria-label="Switch language">हिन्दी</button><a class="nav-cta" href="#flight-tools" data-i18n="checkFlight">Check a flight <span>↗</span></a><button class="menu-btn" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNavigation">☰</button></div>
 </header>
 <main id="main">
 <section class="hero">
@@ -66,5 +66,6 @@
 <section class="newsletter"><div><span class="section-kicker" data-i18n="stayInformed">STAY INFORMED</span><h2 data-i18n="travelResearch">Make better travel decisions.</h2><p data-i18n="newsletterText">Explore our guides and verify operational details with your airline or airport before travelling.</p></div><a class="button button-primary" href="travel-tools.html" data-i18n="readGuides">Read travel guides →</a></section>
 </main>
 <footer class="footer"><div class="footer-top"><a class="brand brand-footer" href="./"><img src="assets/flightinfo-mark.svg" width="42" height="42" alt=""><span>Flight<span class="brand-accent">Info</span><small>YOUR JOURNEY, INFORMED</small></span></a><p data-i18n="footerAbout">An independent flight information and travel discovery project, starting with India.</p><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="data-sources.html">Data sources</a><a href="live-tracking.html">Live tracking</a><a href="editorial-policy.html">Editorial policy</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> FlightInfo. All rights reserved.</span><span data-i18n="footerNote">Independent service. Not an airline, airport or government website.</span></div></footer>
+<script src="assets/site-nav.js" defer></script>
 <script src="assets/app.js" defer></script>
 </body></html>
