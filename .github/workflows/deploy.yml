@@ -15,6 +15,7 @@ jobs:
         uses: actions/checkout@v6
       - name: Validate JavaScript
         run: node --check assets/app.js
+          node --check assets/live-tracking.js
       - name: Validate required website files
         run: |
           test -s index.html
@@ -27,3 +28,5 @@ jobs:
           test -s terms.html
           test -s airports.html
           test -s travel-tools.html
+          test -s live-tracking.html
+          test -s corrections.html
