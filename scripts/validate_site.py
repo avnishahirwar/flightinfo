@@ -3,7 +3,7 @@
 from pathlib import Path
 import json
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin, unquote
 import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -40,6 +40,20 @@ class MetadataParser(HTMLParser):
         if tag == "meta" and values.get("name", "").lower().startswith("twitter:"):
             self.twitter.setdefault(values["name"].lower(), []).append(values.get("content", ""))
 
+class LinkParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.hrefs = []
+        self.anchors = set()
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if values.get("id"):
+            self.anchors.add(values["id"])
+        if tag == "a" and values.get("name"):
+            self.anchors.add(values["name"])
+        if tag == "a" and values.get("href") is not None:
+            self.hrefs.append(values["href"])
+
 def fail(message):
     print(f"FAIL: {message}")
     sys.exit(1)
@@ -72,13 +86,20 @@ missing = EXPECTED - paths
 if missing:
     fail("missing expected sitemap URLs: " + ", ".join(sorted(missing)))
 
+page_texts = {}
+link_parsers = {}
 for path in sorted(paths):
     relative = "index.html" if path == "/" else ("hi/index.html" if path == "/hi/" else path.lstrip("/"))
     page = ROOT / relative
     if not page.is_file():
         fail(f"sitemap entry has no local page: {path} -> {relative}")
+    page_text = page.read_text(encoding="utf-8")
+    page_texts[path] = (relative, page_text)
+    link_parser = LinkParser()
+    link_parser.feed(page_text)
+    link_parsers[path] = link_parser
     parser = MetadataParser()
-    parser.feed(page.read_text(encoding="utf-8"))
+    parser.feed(page_text)
     expected_canonical = BASE + path
     if parser.canonicals != [expected_canonical]:
         fail(f"{relative}: expected one canonical {expected_canonical}, found {parser.canonicals}")
@@ -98,6 +119,30 @@ for path in sorted(paths):
             fail(f"{relative}: expected exactly one non-empty {key}")
     if parser.twitter.get("twitter:image") != [SOCIAL_IMAGE]:
         fail(f"{relative}: twitter:image must use the approved social image")
+
+# Validate relative links and in-page anchors among sitemap pages.
+for source_path, link_parser in link_parsers.items():
+    source_relative = page_texts[source_path][0]
+    for href in link_parser.hrefs:
+        if not href or href.startswith("#"):
+            target_url = urljoin(BASE + source_path, href) if href else BASE + source_path
+        else:
+            target_url = urljoin(BASE + source_path, href)
+        parts = urlsplit(target_url)
+        if parts.scheme not in ("http", "https") or parts.netloc != "flightinfo-xsfp.onrender.com":
+            continue
+        target_path = unquote(parts.path or "/")
+        if target_path.endswith("/"):
+            target_relative = target_path.lstrip("/") + "index.html" if target_path != "/" else "index.html"
+        else:
+            target_relative = target_path.lstrip("/") or "index.html"
+        target_file = ROOT / target_relative
+        if not target_file.is_file():
+            fail(f"{source_relative}: broken internal link {href!r} -> {target_relative}")
+        if parts.fragment and target_path in link_parsers:
+            fragment = unquote(parts.fragment)
+            if fragment not in link_parsers[target_path].anchors:
+                fail(f"{source_relative}: missing anchor {href!r} -> #{fragment}")
 
 airport_page = (ROOT / "airports.html").read_text(encoding="utf-8")
 if 'id="airportSearch"' not in airport_page or 'assets/airports.js' not in airport_page:
