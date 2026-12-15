@@ -195,4 +195,21 @@ robots_text = ROBOTS.read_text(encoding="utf-8")
 if f"Sitemap: {BASE}/sitemap.xml" not in robots_text:
     fail("robots.txt sitemap declaration does not match production sitemap")
 
+app_js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
+for target in (
+    "https://www.airindia.com/in/en/manage/flight-status.html",
+    "https://www.goindigo.in/check-flight-status.html",
+    "https://www.akasaair.com/flight-status",
+    "airindiaexpress.com",
+    "spicejet.com",
+):
+    if target not in app_js:
+        fail(f"homepage flight-status lookup is missing expected airline target: {target}")
+
+source_page = (ROOT / "data-sources.html").read_text(encoding="utf-8")
+if "https://opendatacommons.org/licenses/odbl/summary/" not in source_page:
+    fail("data-sources page is missing the valid ODbL summary URL")
+if "licenses/odbl///summary/" in source_page:
+    fail("data-sources page contains a malformed ODbL summary URL")
+
 print(f"PASS: {len(paths)} unique production URLs; canonical, description, Open Graph, Twitter metadata, airport search and robots sitemap verified.")
