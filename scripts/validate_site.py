@@ -212,6 +212,10 @@ if "https://opendatacommons.org/licenses/odbl/summary/" not in source_page:
 if "licenses/odbl///summary/" in source_page:
     fail("data-sources page contains a malformed ODbL summary URL")
 
+for required in ("3 watched-flight subscriptions per month", "120 lookups per month", "commercial use is allowed", "nothing is charged", "must never be placed in browser code", "not an integrated FlightInfo provider"):
+    if required not in source_page:
+        fail(f"data-sources page is missing FlightByte free-tier or integration limitation: {required}")
+
 tracking_js = (ROOT / "assets/live-tracking.js").read_text(encoding="utf-8")
 for required in ("new AbortController()", "window.setTimeout(() => controller.abort(), 15000)", "window.clearTimeout(timeoutId)", "validCoordinate", "removeAttribute(\"aria-busy\")"):
     if required not in tracking_js:
