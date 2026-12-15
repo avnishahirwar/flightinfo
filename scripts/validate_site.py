@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Static SEO/sitemap guardrails for the FlightInfo static site."""
+from pathlib import Path
+from urllib.parse import urlsplit
+import sys
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = "https://flightinfo-xsfp.onrender.com"
+SITEMAP = ROOT / "sitemap.xml"
+ROBOTS = ROOT / "robots.txt"
+EXPECTED = {
+    "/", "/about.html", "/airports.html", "/airlines.html",
+    "/travel-tools.html", "/data-sources.html", "/editorial-policy.html",
+    "/contact.html", "/privacy.html", "/terms.html", "/disclaimer.html",
+    "/hi/", "/corrections.html", "/live-tracking.html",
+}
+
+class MetadataParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.descriptions = []
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "link" and values.get("rel", "").lower() == "canonical":
+            self.canonicals.append(values.get("href", ""))
+        if tag == "meta" and values.get("name", "").lower() == "description":
+            self.descriptions.append(values.get("content", ""))
+
+def fail(message):
+    print(f"FAIL: {message}")
+    sys.exit(1)
+
+if not SITEMAP.is_file() or not ROBOTS.is_file():
+    fail("sitemap.xml and robots.txt must both exist")
+
+try:
+    root = ET.parse(SITEMAP).getroot()
+except ET.ParseError as exc:
+    fail(f"sitemap.xml is not valid XML: {exc}")
+
+ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+urls = [node.text.strip() for node in root.findall("sm:url/sm:loc", ns) if node.text]
+if not urls:
+    fail("sitemap has no <loc> entries")
+if len(urls) != len(set(urls)):
+    fail("sitemap contains duplicate URLs")
+
+paths = set()
+for url in urls:
+    parts = urlsplit(url)
+    if parts.scheme != "https" or parts.netloc != "flightinfo-xsfp.onrender.com":
+        fail(f"unexpected sitemap origin: {url}")
+    if parts.query or parts.fragment:
+        fail(f"sitemap URL must not contain query or fragment: {url}")
+    paths.add(parts.path or "/")
+
+missing = EXPECTED - paths
+if missing:
+    fail("missing expected sitemap URLs: " + ", ".join(sorted(missing)))
+
+for path in sorted(paths):
+    relative = "index.html" if path == "/" else ("hi/index.html" if path == "/hi/" else path.lstrip("/"))
+    page = ROOT / relative
+    if not page.is_file():
+        fail(f"sitemap entry has no local page: {path} -> {relative}")
+    parser = MetadataParser()
+    parser.feed(page.read_text(encoding="utf-8"))
+    expected_canonical = BASE + path
+    if parser.canonicals != [expected_canonical]:
+        fail(f"{relative}: expected one canonical {expected_canonical}, found {parser.canonicals}")
+    if len(parser.descriptions) != 1 or len(parser.descriptions[0].strip()) < 50:
+        fail(f"{relative}: expected one useful meta description (at least 50 characters)")
+
+robots_text = ROBOTS.read_text(encoding="utf-8")
+if f"Sitemap: {BASE}/sitemap.xml" not in robots_text:
+    fail("robots.txt sitemap declaration does not match production sitemap")
+
+print(f"PASS: {len(paths)} unique production URLs; pages, canonicals, descriptions and robots sitemap verified.")
