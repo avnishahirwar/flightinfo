@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Static SEO/sitemap guardrails for the FlightInfo static site."""
 from pathlib import Path
+import json
+import re
 from urllib.parse import urlsplit
 import sys
 import xml.etree.ElementTree as ET
@@ -102,6 +104,29 @@ if 'id="airportSearch"' not in airport_page or 'assets/airports.js' not in airpo
     fail("airport directory search control/script is not wired")
 if not (ROOT / "assets/airports.js").is_file():
     fail("assets/airports.js is missing")
+
+airport_codes = re.findall(r'<span class="airport-code">([A-Z]{3})</span>', airport_page)
+if not airport_codes:
+    fail("airport directory contains no IATA codes")
+if len(airport_codes) != len(set(airport_codes)):
+    fail("airport directory contains duplicate IATA codes")
+schema_match = re.search(r'<script type="application/ld\\+json">(.*?)</script>', airport_page, re.S)
+if not schema_match:
+    fail("airport directory has no JSON-LD ItemList")
+try:
+    airport_schema = json.loads(schema_match.group(1))
+except json.JSONDecodeError as exc:
+    fail(f"airport directory JSON-LD is invalid: {exc}")
+schema_items = airport_schema.get("itemListElement", [])
+schema_codes = [
+    item.get("item", {}).get("iataCode")
+    for item in schema_items
+    if isinstance(item, dict)
+]
+if airport_schema.get("numberOfItems") != len(airport_codes):
+    fail("airport JSON-LD numberOfItems does not match visible airport cards")
+if schema_codes != airport_codes:
+    fail("airport JSON-LD IATA code sequence does not match visible airport cards")
 
 robots_text = ROBOTS.read_text(encoding="utf-8")
 if f"Sitemap: {BASE}/sitemap.xml" not in robots_text:
