@@ -20,6 +20,7 @@ jobs:
           node --check assets/airports.js
           node --check assets/site-nav.js
           node --check scripts/test_live_tracking.js
+          node --check scripts/test_site_nav.js
       - name: Guard homepage language toggle initialization
         run: |
           grep -Fq 'const langBtn=$("#languageToggle")' assets/app.js
@@ -44,3 +45,4 @@ jobs:
           test -s corrections.html
           python3 scripts/validate_site.py
           node scripts/test_live_tracking.js
+          node scripts/test_site_nav.js
