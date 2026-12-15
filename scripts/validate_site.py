@@ -212,7 +212,7 @@ if "https://opendatacommons.org/licenses/odbl/summary/" not in source_page:
 if "licenses/odbl///summary/" in source_page:
     fail("data-sources page contains a malformed ODbL summary URL")
 
-for required in ("3 watched-flight subscriptions per month", "120 lookups per month", "commercial use is allowed", "nothing is charged", "must never be placed in browser code", "not an integrated FlightInfo provider"):
+for required in ("three watched-flight subscriptions per month", "120 lookups per month", "commercial use is allowed", "nothing is charged", "must never be placed in browser code", "not an integrated FlightInfo provider"):
     if required not in source_page:
         fail(f"data-sources page is missing FlightByte free-tier or integration limitation: {required}")
 
