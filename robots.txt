@@ -1,3 +1,48 @@
+# Public FlightInfo pages are available to search and AI discovery crawlers.
 User-agent: *
 Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# Google-Extended controls use of crawled content for Gemini training/grounding.
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://flightinfo-xsfp.onrender.com/sitemap.xml
