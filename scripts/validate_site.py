@@ -217,15 +217,13 @@ if f"Sitemap: {BASE}/sitemap.xml" not in robots_text:
     fail("robots.txt sitemap declaration does not match production sitemap")
 
 app_js = (ROOT / "assets/app.js").read_text(encoding="utf-8")
-for target in (
-    "https://www.airindia.com/in/en/manage/flight-status.html",
-    "https://www.goindigo.in/check-flight-status.html",
-    "https://www.akasaair.com/manage-booking/flight-status",
-    "airindiaexpress.com",
-    "spicejet.com",
-):
-    if target not in app_js:
-        fail(f"homepage flight-status lookup is missing expected airline target: {target}")
+if "google.com" in app_js or "window.open(" in app_js:
+    fail("homepage search must not redirect visitors to Google or external search providers")
+for required in ("searchResults", "Live flight status is not available inside FlightInfo yet", "Live flight availability is not connected"):
+    if required not in app_js:
+        fail(f"homepage in-site search is missing expected behavior: {required}")
+if 'id="searchResults"' not in home_page:
+    fail("homepage must render its internal search results panel")
 
 airline_page = (ROOT / "airlines.html").read_text(encoding="utf-8")
 for target in (
