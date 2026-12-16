@@ -303,4 +303,19 @@ for relative in (
 if "Google AdSense code" not in (ROOT / "privacy.html").read_text(encoding="utf-8"):
     fail("privacy policy must disclose Google AdSense and advertising cookies")
 
+
+# Protect the substantive, original traveller guide and its structured FAQ content.
+travel = (ROOT / "travel-tools.html").read_text(encoding="utf-8")
+travel_text = re.sub(r"<[^>]+>", " ", travel)
+travel_words = re.findall(r"\\b[\\w’'-]+\\b", travel_text)
+if len(travel_words) < 1200:
+    fail(f"travel-tools.html has only {len(travel_words)} words; keep the original guide substantive")
+for section in ("before-booking", "fare-check", "baggage", "documents", "airport-day", "connections", "status", "disruption", "faq"):
+    if f'id="{section}"' not in travel:
+        fail(f"travel-tools.html is missing its {section} section")
+if '"@type":"FAQPage"' not in travel or '"@type":"Article"' not in travel:
+    fail("travel-tools.html is missing Article and FAQPage structured data")
+if "does not currently operate a verified airline operational-status feed" not in travel:
+    fail("travel-tools.html must disclose that operational flight status is not provided")
+
 print(f"PASS: {len(paths)} unique production URLs; canonical, description, Open Graph, Twitter metadata, airport search and robots sitemap verified.")
