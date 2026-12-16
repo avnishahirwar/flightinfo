@@ -283,4 +283,24 @@ for agent in ("OAI-SearchBot", "GPTBot", "Claude-SearchBot", "ClaudeBot", "Googl
     if f"User-agent: {agent}" not in robots_text:
         fail(f"robots.txt does not explicitly allow {agent}")
 
+
+# Validate Google AdSense publisher setup across every published HTML page.
+ADSENSE_CLIENT = "ca-pub-7201974268016404"
+ADSENSE_LINE = "google.com, pub-7201974268016404, DIRECT, f08c47fec0942fa0"
+ads_file = ROOT / "ads.txt"
+if not ads_file.is_file() or ads_file.read_text(encoding="utf-8").strip() != ADSENSE_LINE:
+    fail("ads.txt must contain the exact authorised Google publisher declaration")
+for relative in (
+    "index.html", "about.html", "airlines.html", "airports.html", "contact.html",
+    "corrections.html", "data-sources.html", "disclaimer.html", "editorial-policy.html",
+    "hi/index.html", "live-tracking.html", "privacy.html", "terms.html", "travel-tools.html",
+):
+    page = (ROOT / relative).read_text(encoding="utf-8")
+    if page.count("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js") != 1:
+        fail(f"{relative}: expected exactly one AdSense loader")
+    if ADSENSE_CLIENT not in page:
+        fail(f"{relative}: AdSense loader has the wrong publisher ID")
+if "Google AdSense code" not in (ROOT / "privacy.html").read_text(encoding="utf-8"):
+    fail("privacy policy must disclose Google AdSense and advertising cookies")
+
 print(f"PASS: {len(paths)} unique production URLs; canonical, description, Open Graph, Twitter metadata, airport search and robots sitemap verified.")
