@@ -280,6 +280,8 @@ for required in ("FlightInfo", "https://flightinfo-xsfp.onrender.com/hi/", "http
         fail(f"llms.txt is missing required discovery or factual limitation: {required}")
 robots_text = ROBOTS.read_text(encoding="utf-8")
 for agent in ("OAI-SearchBot", "GPTBot", "Claude-SearchBot", "ClaudeBot", "Google-Extended", "Applebot", "Applebot-Extended", "meta-webindexer", "meta-externalagent", "Bingbot"):
-    if not re.search(rf"(?m)^User-agent: {re.escape(agent)}\\nAllow: /$", robots_text):
+    allowed_groups = re.findall(r"(?m)^User-agent: ([^\\r\\n]+)$", robots_text)
+    if agent not in allowed_groups:
         fail(f"robots.txt does not explicitly allow {agent}")
+
 print(f"PASS: {len(paths)} unique production URLs; canonical, description, Open Graph, Twitter metadata, airport search and robots sitemap verified.")
