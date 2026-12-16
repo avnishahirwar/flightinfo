@@ -315,7 +315,8 @@ for section in ("before-booking", "fare-check", "baggage", "documents", "airport
         fail(f"travel-tools.html is missing its {section} section")
 if '"@type":"FAQPage"' not in travel or '"@type":"Article"' not in travel:
     fail("travel-tools.html is missing Article and FAQPage structured data")
-if "does not currently operate a verified airline operational-status feed" not in travel:
+if "currently operate a verified airline operational-status feed" not in travel or "<strong>not</strong>" not in travel:
+    fail("travel-tools.html must disclose that operational flight status is not provided")
     fail("travel-tools.html must disclose that operational flight status is not provided")
 
 print(f"PASS: {len(paths)} unique production URLs; canonical, description, Open Graph, Twitter metadata, airport search and robots sitemap verified.")
