@@ -6,6 +6,8 @@ const airlines=[["AI","Air India","air-india"],["6E","IndiGo","indigo"],["QP","A
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const find=q=>airports.filter(a=>norm(a.join(" ")).includes(norm(q)));
+const queryParams=new URLSearchParams(location.search),originCode=(queryParams.get("from")||"").toUpperCase();
+if(originCode&&forms.route){const origin=airports.find(a=>a[0]===originCode),originInput=$("#fromCity");if(origin&&originInput)originInput.value=origin[0];}
 const card=a=>'<article class="local-result-card"><b>'+esc(a[1])+' ('+a[0]+')</b><p>'+esc(a[2])+'</p><a href="airports.html">Open airport directory →</a></article>';
 const show=(title,body)=>{out.innerHTML='<h3>'+esc(title)+'</h3>'+body;out.hidden=false;out.scrollIntoView({behavior:"smooth",block:"nearest"});};
 const date=$("#departDate");if(date)date.min=new Date().toISOString().slice(0,10);
