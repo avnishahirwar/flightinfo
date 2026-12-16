@@ -307,7 +307,7 @@ if "Google AdSense code" not in (ROOT / "privacy.html").read_text(encoding="utf-
 # Protect the substantive, original traveller guide and its structured FAQ content.
 travel = (ROOT / "travel-tools.html").read_text(encoding="utf-8")
 travel_text = re.sub(r"<[^>]+>", " ", travel)
-travel_words = re.findall(r"\\b[\\w’'-]+\\b", travel_text)
+travel_words = re.findall(r"\b[\w’'-]+\b", travel_text)
 if len(travel_words) < 1200:
     fail(f"travel-tools.html has only {len(travel_words)} words; keep the original guide substantive")
 for section in ("before-booking", "fare-check", "baggage", "documents", "airport-day", "connections", "status", "disruption", "faq"):
