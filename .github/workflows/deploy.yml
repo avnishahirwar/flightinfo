@@ -19,6 +19,8 @@ jobs:
           node --check assets/live-tracking.js
           node --check assets/airports.js
           node --check assets/site-nav.js
+          node --check assets/hi-search.js
+          node --check scripts/test_hindi_search.js
           node --check scripts/test_live_tracking.js
           node --check scripts/test_site_nav.js
       - name: Guard homepage language toggle initialization
@@ -33,6 +35,8 @@ jobs:
           test -s assets/app.js
           test -s assets/airports.js
           test -s assets/site-nav.js
+          test -s assets/hi-search.js
+          test -s scripts/test_hindi_search.js
           test -s sitemap.xml
           test -s robots.txt
           test -s about.html
@@ -46,3 +50,4 @@ jobs:
           python3 scripts/validate_site.py
           node scripts/test_live_tracking.js
           node scripts/test_site_nav.js
+          node scripts/test_hindi_search.js

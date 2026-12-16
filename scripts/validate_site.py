@@ -192,6 +192,13 @@ for code in ("IXC", "TRV", "JAI", "GAU", "CCJ", "PAT", "ATQ", "VNS", "BBI"):
         fail(f"airport directory is missing additional verified airport code: {code}")
 if len(airport_codes) != len(set(airport_codes)):
     fail("airport directory contains duplicate IATA codes")
+if airport_page.count('class="airport-card"') != 23 or airport_page.count('class="airport-route-link"') != 23:
+    fail("all 23 airport cards must provide an internal FlightInfo route-planning link")
+for code in airport_codes:
+    if f"index.html?from={code}#flight-tools" not in airport_page:
+        fail(f"airport card {code} is missing its in-site prefilled route link")
+if 'class="airport-source"' not in airport_page:
+    fail("airport cards must retain official airport source links as secondary references")
 schema_marker = '<script type="application/ld+json">';
 schema_start = airport_page.find(schema_marker)
 schema_end = airport_page.find("</script>", schema_start) if schema_start >= 0 else -1
@@ -224,6 +231,15 @@ for required in ("searchResults", "Live flight status is not available inside Fl
         fail(f"homepage in-site search is missing expected behavior: {required}")
 if 'id="searchResults"' not in home_page:
     fail("homepage must render its internal search results panel")
+if 'new URLSearchParams(location.search)' not in app_js or 'originCode' not in app_js:
+    fail("homepage route search must prefill an airport code from internal directory navigation")
+hindi_page = (ROOT / "hi/index.html").read_text(encoding="utf-8")
+if 'id="hiRouteForm"' not in hindi_page or "assets/hi-search.js" not in hindi_page:
+    fail("Hindi landing page must include its in-site route search form and script")
+if "बाहरी फ्लाइट सर्च सेवा में खुलेगी" in hindi_page or "Google Flights" in hindi_page:
+    fail("Hindi landing page must not describe an external flight-search redirect")
+if not (ROOT / "assets/hi-search.js").is_file():
+    fail("Hindi in-site search script is missing")
 
 airline_page = (ROOT / "airlines.html").read_text(encoding="utf-8")
 for target in (

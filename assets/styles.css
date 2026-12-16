@@ -4,3 +4,20 @@
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #2369e8;outline-offset:3px}
 
 .search-results{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#f8fbff;color:var(--ink)}.search-results[hidden]{display:none}.search-results h3{margin:5px 0 12px;font-size:21px}.local-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}.local-result-card{padding:15px;background:#fff;border:1px solid var(--line);border-radius:12px}.local-result-card b,.local-result-card p{display:block;margin:7px 0}.local-result-card a{color:var(--blue);font-weight:750}.result-notice{padding:14px;margin-top:14px;background:#fff4dc;border:1px solid #f1d8a1;border-radius:10px}.result-notice p{margin:6px 0 0;line-height:1.55}
+/* In-site airport route links and Hindi local search */
+.airport-card .airport-route-link{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin-top:auto;padding:7px 0 2px;color:var(--blue);font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.airport-card .airport-source{display:inline-flex;width:max-content;max-width:100%;margin-top:7px;color:var(--muted);font-size:10px;text-decoration:underline;text-underline-offset:3px}
+.hindi-search-wrap{margin:28px 0;padding:24px;border:1px solid var(--line);border-radius:16px;background:#f7faff}
+.hindi-search-wrap h2{margin-top:0!important}
+.hindi-search-wrap>p{margin:8px 0 18px;font-size:13px}
+.hindi-route-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.hindi-route-form label{display:block;font-size:11px;font-weight:800;color:var(--navy)}
+.hindi-route-form input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid #dce5ef;border-radius:9px;background:#fff;color:var(--ink)}
+.hindi-route-form input:focus{outline:3px solid #2369e81a;border-color:var(--blue)}
+.hindi-route-form button{white-space:nowrap}
+.hindi-search-results{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hindi-search-results h3{margin:0 0 8px;font-size:18px;color:var(--navy)}
+.hindi-search-results p{margin:7px 0;font-size:13px}
+.hindi-search-results .result-notice{margin-top:12px;padding:12px;border-left:3px solid var(--blue);background:#f2f7fc}
+.hindi-search-results[hidden]{display:none}
+@media(max-width:680px){.hindi-search-wrap{padding:18px}.hindi-route-form{grid-template-columns:1fr}.hindi-route-form button{width:100%}}
