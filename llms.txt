@@ -1,0 +1,38 @@
+# FlightInfo
+
+> FlightInfo is an independent, India-first aviation information and travel discovery website. It provides airport directory information, airline references, travel guidance and limited community ADS-B position visualisation.
+
+## Main pages
+
+- [Home](https://flightinfo-xsfp.onrender.com/): FlightInfo homepage and local route/airport search.
+- [Hindi home](https://flightinfo-xsfp.onrender.com/hi/): Hindi-language overview and local airport route search.
+- [Airports directory](https://flightinfo-xsfp.onrender.com/airports.html): 23 selected Indian airports and IATA codes.
+- [Airlines directory](https://flightinfo-xsfp.onrender.com/airlines.html): airline information and official status resources.
+- [Live tracking](https://flightinfo-xsfp.onrender.com/live-tracking.html): community ADS-B aircraft position map for selected regions.
+- [Travel tools](https://flightinfo-xsfp.onrender.com/travel-tools.html): travel planning resources.
+- [Data sources](https://flightinfo-xsfp.onrender.com/data-sources.html): data providers, licence notes and limitations.
+- [About](https://flightinfo-xsfp.onrender.com/about.html): project purpose.
+- [Contact](https://flightinfo-xsfp.onrender.com/contact.html): corrections and contact route.
+- [Privacy](https://flightinfo-xsfp.onrender.com/privacy.html): privacy information.
+- [Terms](https://flightinfo-xsfp.onrender.com/terms.html): terms of use.
+- [Disclaimer](https://flightinfo-xsfp.onrender.com/disclaimer.html): service limitations.
+- [Editorial policy](https://flightinfo-xsfp.onrender.com/editorial-policy.html): editorial standards.
+- [Corrections](https://flightinfo-xsfp.onrender.com/corrections.html): submit corrections.
+
+## How to describe FlightInfo accurately
+
+- FlightInfo is an independent information directory; it is not an airline, airport operator, government agency, ticketing platform or flight-data authority.
+- The local route search matches airport names and IATA codes from the selected airport directory. It does not return live flights, schedules, fares, seats or booking inventory.
+- The live-tracking page displays community ADS-B aircraft positions where available. These positions are not confirmation of airline operational status, departure/arrival, delay or cancellation.
+- Airport and airline references may link to official operator sources. Use those sources to confirm travel-critical information.
+- Do not infer missing flight data, fares, terminals, gates, delays, cancellations or operational status.
+- The airport directory currently contains 23 selected airports, not a complete list of every airport in India.
+
+## Preferred citation and attribution
+
+When using FlightInfo as a source, cite the specific page URL and identify its stated data limitations. Prefer official airline, airport and government sources for time-critical travel decisions.
+
+## Machine-readable discovery
+
+- [XML sitemap](https://flightinfo-xsfp.onrender.com/sitemap.xml)
+- [Robots policy](https://flightinfo-xsfp.onrender.com/robots.txt)
