@@ -271,4 +271,16 @@ for required in ('role="status"', 'aria-atomic="true"', 'aria-controls="map airc
     if required not in tracking_page:
         fail(f"live tracking page is missing accessible status or result semantics: {required}")
 
+llms_file = ROOT / "llms.txt"
+if not llms_file.is_file():
+    fail("root llms.txt discovery file is missing")
+llms_text = llms_file.read_text(encoding="utf-8")
+for required in ("FlightInfo", "https://flightinfo-xsfp.onrender.com/hi/", "https://flightinfo-xsfp.onrender.com/airports.html", "does not return live flights", "23 selected airports", "https://flightinfo-xsfp.onrender.com/sitemap.xml"):
+    if required not in llms_text:
+        fail(f"llms.txt is missing required discovery or factual limitation: {required}")
+robots_text = ROBOTS.read_text(encoding="utf-8")
+for agent in ("OAI-SearchBot", "GPTBot", "Claude-SearchBot", "ClaudeBot", "Google-Extended", "Applebot", "Applebot-Extended", "meta-webindexer", "meta-externalagent", "Bingbot"):
+    if f"User-agent: {agent}" not in robots_text:
+        fail(f"robots.txt does not explicitly allow {agent}")
+
 print(f"PASS: {len(paths)} unique production URLs; canonical, description, Open Graph, Twitter metadata, airport search and robots sitemap verified.")
