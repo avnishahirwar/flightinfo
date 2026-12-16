@@ -38,8 +38,17 @@
 <p class="updated">भारत-केंद्रित विमानन जानकारी और यात्रा संसाधन</p>
 <p class="lead">भारत के प्रमुख एयरपोर्ट, एयरलाइन वेबसाइट, फ्लाइट सर्च संसाधन और यात्रा की तैयारी के लिए उपयोगी गाइड खोजें। FlightInfo की मुख्य भाषा अंग्रेज़ी है और यह हिंदी में भी जानकारी उपलब्ध कराने के लिए बनाया जा रहा है।</p>
 <h2>फ्लाइट कैसे खोजें?</h2>
-<p>मुख्य पेज पर जाएँ, प्रस्थान और गंतव्य शहर दर्ज करें और फ्लाइट खोजें। खोज बाहरी फ्लाइट सर्च सेवा में खुलेगी। टिकट बुक करने से पहले एयरलाइन की वेबसाइट पर किराया, बैगेज और बदलाव की शर्तें जाँचें।</p>
-<p><a href="../#flight-tools">फ्लाइट खोजें →</a></p>
+<p>नीचे प्रस्थान और गंतव्य शहर या तीन-अक्षर वाला IATA कोड दर्ज करें। खोज FlightInfo की अपनी एयरपोर्ट डायरेक्टरी में होगी और परिणाम इसी वेबसाइट पर दिखेंगे। अभी वास्तविक फ्लाइट समय, किराया या सीट उपलब्धता का लाइव डेटा जुड़ा नहीं है।</p>
+<section class="hindi-search-wrap" aria-labelledby="hindi-search-title">
+<h2 id="hindi-search-title">FlightInfo पर ही फ्लाइट मार्ग खोजें</h2>
+<form id="hiRouteForm" class="hindi-route-form">
+<label for="hiFrom">प्रस्थान शहर / कोड<input id="hiFrom" name="from" type="search" placeholder="जैसे Bhopal या BHO" autocomplete="off" required></label>
+<label for="hiTo">गंतव्य शहर / कोड<input id="hiTo" name="to" type="search" placeholder="जैसे Delhi या DEL" autocomplete="off" required></label>
+<button class="button button-primary" type="submit">मार्ग देखें →</button>
+</form>
+<div id="hiSearchResults" class="hindi-search-results" aria-live="polite" aria-atomic="true" hidden></div>
+</section>
+<p><a href="../#flight-tools">मुख्य फ्लाइट टूल खोलें →</a> · <a href="../airports.html">एयरपोर्ट डायरेक्टरी देखें →</a></p>
 <h2>एयरपोर्ट डायरेक्टरी</h2>
 <p>दिल्ली, मुंबई, बेंगलुरु, हैदराबाद, चेन्नई और कोच्चि सहित प्रमुख एयरपोर्ट के कोड और आधिकारिक वेबसाइट देखें।</p>
 <p><a href="../airports.html">भारत के एयरपोर्ट देखें →</a></p>
@@ -55,5 +64,5 @@
 <div class="callout">महत्वपूर्ण: FlightInfo अभी अपनी ओर से सत्यापित लाइव फ्लाइट ऑपरेशनल डेटा प्रदान नहीं करता। यात्रा से पहले एयरलाइन या एयरपोर्ट से जानकारी की पुष्टि करें।</div>
 </main>
 <footer class="footer"><div class="footer-top"><a class="brand brand-footer" href="../"><img src="../assets/flightinfo-mark.svg" width="42" height="42" alt=""><span>Flight<span class="brand-accent">Info</span><small>YOUR JOURNEY, INFORMED</small></span></a><p>भारत से शुरू की गई स्वतंत्र फ्लाइट जानकारी और यात्रा खोज सेवा।</p><div class="footer-links"><a href="../airports.html">एयरपोर्ट</a><a href="../airlines.html">एयरलाइन</a><a href="../travel-tools.html">यात्रा गाइड</a><a href="../data-sources.html">डेटा स्रोत</a><a href="../privacy.html">गोपनीयता</a><a href="../terms.html">नियम</a><a href="../disclaimer.html">अस्वीकरण</a></div></div><div class="footer-bottom"><span>© 2026 FlightInfo</span><span>स्वतंत्र जानकारी सेवा; एयरलाइन या सरकारी वेबसाइट नहीं।</span></div></footer>
-<script src="../assets/site-nav.js" defer></script></body>
+<script src="../assets/hi-search.js" defer></script><script src="../assets/site-nav.js" defer></script></body>
 </html>
