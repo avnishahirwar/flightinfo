@@ -182,7 +182,7 @@ for required in ('aria-controls', 'aria-expanded', 'event.key === "Escape"', 'ev
     if required not in nav_script:
         fail(f"shared navigation is missing keyboard/accessibility behavior: {required}")
 
-airport_codes = re.findall(r'<span class="airport-code">([A-Z]{3})</span>', airport_page)
+airport_codes = re.findall(r'<span class="airport-code"[^>]*>([A-Z]{3})</span>', airport_page)
 if not airport_codes:
     fail("airport directory contains no IATA codes")
 if len(airport_codes) != 23:
