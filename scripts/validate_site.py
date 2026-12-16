@@ -280,7 +280,7 @@ for required in ("FlightInfo", "https://flightinfo-xsfp.onrender.com/hi/", "http
         fail(f"llms.txt is missing required discovery or factual limitation: {required}")
 robots_text = ROBOTS.read_text(encoding="utf-8")
 for agent in ("OAI-SearchBot", "GPTBot", "Claude-SearchBot", "ClaudeBot", "Google-Extended", "Applebot", "Applebot-Extended", "meta-webindexer", "meta-externalagent", "Bingbot"):
-    allowed_groups = re.findall(r"(?m)^User-agent: ([^\\r\\n]+)$", robots_text)
+    allowed_groups = {line.split(":", 1)[1].strip() for line in robots_text.splitlines() if line.lower().startswith("user-agent:")}
     if agent not in allowed_groups:
         fail(f"robots.txt does not explicitly allow {agent}")
 
